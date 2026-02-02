@@ -1,0 +1,32 @@
+127.0.0.1 - - [02/Feb/2026 21:32:29] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:33] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:38] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:38] "GET /game.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:38] "GET /scenarios.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:38] "GET /audio.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:56] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:56] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:56] "GET /game.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:56] "GET /scenarios.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:32:56] "GET /audio.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:33:49] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:36:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:36:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:36:55] code 404, message File not found
+127.0.0.1 - - [02/Feb/2026 21:36:55] "GET /robots.txt HTTP/1.1" 404 -
+127.0.0.1 - - [02/Feb/2026 21:36:55] "GET /game.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:36:55] "GET /audio.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:36:55] "GET /scenarios.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:36:55] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:36:56] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Feb/2026 21:56:26] code 404, message File not found
+127.0.0.1 - - [02/Feb/2026 21:56:26] "GET /aws.env HTTP/1.1" 404 -
+127.0.0.1 - - [02/Feb/2026 21:56:26] code 404, message File not found
+127.0.0.1 - - [02/Feb/2026 21:56:26] "GET /.aws/credentials HTTP/1.1" 404 -
+127.0.0.1 - - [02/Feb/2026 21:56:26] code 404, message File not found
+127.0.0.1 - - [02/Feb/2026 21:56:26] "GET /.env HTTP/1.1" 404 -
+127.0.0.1 - - [02/Feb/2026 22:40:39] code 404, message File not found
+127.0.0.1 - - [02/Feb/2026 22:40:39] "GET /robots.txt HTTP/1.1" 404 -
+127.0.0.1 - - [02/Feb/2026 22:40:44] code 404, message File not found
+127.0.0.1 - - [02/Feb/2026 22:40:44] "GET /blog/dq7jS9bjHshEdwzh5ez7 HTTP/1.1" 404 -
+127.0.0.1 - - [02/Feb/2026 22:55:54] "GET / HTTP/1.1" 200 -

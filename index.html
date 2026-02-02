@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oncall.sh — Incident Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+</head>
+<body>
+    <div id="crt-overlay"></div>
+    <div id="scanlines"></div>
+    <div id="screen">
+
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <div class="terminal-window">
+                <pre id="ascii-logo" class="ascii-art"></pre>
+                <div class="title-tagline">— Incident Simulator —</div>
+                <div class="title-subtitle">"Because someone has to be on call"</div>
+                <div class="title-meta">
+                    <span class="dim">v1.0.0 · SRE Training Programme · Definitely Not A Game</span>
+                </div>
+                <div class="scenario-select">
+                    <div class="prompt-line">$ select_scenario<span class="cursor">█</span></div>
+                    <div id="scenario-list" class="scenario-buttons"></div>
+                    <div class="scenario-or">
+                        <span class="dim">— or —</span>
+                    </div>
+                    <button class="btn btn-primary btn-large" id="btn-random">
+                        <span class="key-hint">[ENTER]</span> Random Page — Surprise Me
+                    </button>
+                </div>
+                <div class="title-footer">
+                    <span class="dim">⚠ No SREs were harmed in the making of this simulator.</span><br>
+                    <span class="dim">  Well, maybe emotionally.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiet Night Screen -->
+        <div id="quiet-screen" class="screen">
+            <div class="terminal-window quiet-terminal">
+                <div class="quiet-clock" id="quiet-clock">03:00</div>
+                <div class="quiet-scene">
+                    <pre class="ascii-art ascii-small" id="quiet-art"></pre>
+                </div>
+                <div class="quiet-status">
+                    <div id="quiet-text" class="typewriter"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Screen -->
+        <div id="alert-screen" class="screen">
+            <div class="terminal-window alert-terminal">
+                <div class="pager-alert" id="pager-alert">
+                    <div class="pager-header">
+                        <span class="pager-icon">🔔</span>
+                        <span class="pager-service">PagerDuty</span>
+                        <span class="pager-time" id="alert-time">03:14 AM</span>
+                    </div>
+                    <div class="pager-body">
+                        <div class="pager-severity" id="alert-severity">CRITICAL</div>
+                        <div class="pager-title" id="alert-title"></div>
+                        <div class="pager-detail" id="alert-detail"></div>
+                    </div>
+                    <div class="pager-actions">
+                        <button class="btn btn-danger btn-large" id="btn-acknowledge">
+                            <span class="key-hint">[ACK]</span> Acknowledge &amp; Investigate
+                        </button>
+                    </div>
+                    <div class="pager-meta">
+                        <span class="dim">Escalation Policy: tier-1-oncall → you (sorry)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investigation Screen -->
+        <div id="investigation-screen" class="screen">
+            <div class="investigation-layout">
+                <!-- Left: Actions Panel -->
+                <div class="investigation-actions">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <span class="panel-icon">⚡</span> ACTIONS
+                            <span class="panel-badge" id="actions-remaining"></span>
+                        </div>
+                        <div class="panel-body" id="action-buttons"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <span class="panel-icon">📡</span> STATUS
+                        </div>
+                        <div class="panel-body status-panel">
+                            <div class="status-row">
+                                <span class="status-label">Elapsed:</span>
+                                <span class="status-value" id="elapsed-time">0 min</span>
+                            </div>
+                            <div class="status-row">
+                                <span class="status-label">Actions:</span>
+                                <span class="status-value" id="actions-taken">0</span>
+                            </div>
+                            <div class="status-row">
+                                <span class="status-label">Clues:</span>
+                                <span class="status-value" id="clues-found">0 / ?</span>
+                            </div>
+                            <div class="status-row">
+                                <span class="status-label">Comms:</span>
+                                <span class="status-value" id="comms-sent">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-warning" id="btn-send-update">
+                        📢 Send Status Update
+                    </button>
+                    <button class="btn btn-success" id="btn-identify-cause" disabled>
+                        🎯 Identify Root Cause
+                    </button>
+                </div>
+
+                <!-- Right: Output Panel -->
+                <div class="investigation-output">
+                    <div class="panel output-panel">
+                        <div class="panel-header">
+                            <span class="panel-icon">📟</span> TERMINAL OUTPUT
+                            <span class="output-tabs">
+                                <button class="tab-btn active" data-tab="output">Output</button>
+                                <button class="tab-btn" data-tab="metrics">Metrics</button>
+                                <button class="tab-btn" data-tab="timeline">Timeline</button>
+                            </span>
+                        </div>
+                        <div class="panel-body output-body">
+                            <div id="tab-output" class="tab-content active">
+                                <div id="terminal-output" class="terminal-text"></div>
+                            </div>
+                            <div id="tab-metrics" class="tab-content">
+                                <div id="metrics-display" class="terminal-text"></div>
+                            </div>
+                            <div id="tab-timeline" class="tab-content">
+                                <div id="timeline-display" class="terminal-text"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Communication Screen (Modal overlay) -->
+        <div id="communication-screen" class="screen">
+            <div class="modal-overlay">
+                <div class="modal slack-modal">
+                    <div class="slack-header">
+                        <span class="slack-channel">#incident-response</span>
+                        <span class="slack-members">47 members · 23 online · all watching you</span>
+                    </div>
+                    <div class="slack-messages" id="slack-messages">
+                        <div class="slack-msg">
+                            <span class="slack-author slack-bot">🤖 IncidentBot</span>
+                            <span class="slack-timestamp" id="comm-timestamp">03:14 AM</span>
+                            <div class="slack-text" id="comm-alert-text"></div>
+                        </div>
+                    </div>
+                    <div class="slack-compose">
+                        <div class="slack-compose-header">
+                            <span>Your status update to #incident-response:</span>
+                            <div class="slack-tips" id="comm-tips"></div>
+                        </div>
+                        <textarea id="status-update-input" placeholder="Type your status update... (Impact? What are you doing? ETA?)" rows="4"></textarea>
+                        <div class="slack-compose-actions">
+                            <span class="dim" id="comm-counter">0 / 3 updates sent</span>
+                            <button class="btn btn-primary" id="btn-send-status">Send Update</button>
+                            <button class="btn btn-dim" id="btn-skip-status">Skip (not recommended)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Root Cause Screen -->
+        <div id="rootcause-screen" class="screen">
+            <div class="modal-overlay">
+                <div class="modal rootcause-modal">
+                    <div class="rootcause-header">
+                        <pre class="ascii-art ascii-small">
+ ╔═══════════════════════════════╗
+ ║   🎯 ROOT CAUSE ANALYSIS     ║
+ ╚═══════════════════════════════╝
+                        </pre>
+                        <p class="rootcause-prompt">Based on your investigation, what is the root cause?</p>
+                        <p class="dim">Choose wisely. Your SRE reputation depends on it.</p>
+                    </div>
+                    <div id="rootcause-options" class="rootcause-options"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scorecard Screen -->
+        <div id="scorecard-screen" class="screen">
+            <div class="terminal-window scorecard-terminal">
+                <pre class="ascii-art" id="scorecard-header"></pre>
+                <div id="scorecard-body" class="scorecard-body"></div>
+                <div class="scorecard-actions">
+                    <button class="btn btn-primary btn-large" id="btn-play-again">
+                        <span class="key-hint">[R]</span> Another Incident
+                    </button>
+                    <button class="btn btn-dim" id="btn-back-title">
+                        Back to Title
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="audio-toggle" class="audio-toggle" title="Toggle Sound">🔊</div>
+
+    <script src="scenarios.js"></script>
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
